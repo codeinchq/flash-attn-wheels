@@ -40,6 +40,20 @@ CUDA_ARCHS="${CUDA_ARCHS:-120}"
 # fails to import with an undefined-symbol error.
 CXX11_ABI="${CXX11_ABI:-TRUE}"
 
+# Parallelism is bounded by RAM, not cores. Rough peak:
+#
+#     peak ≈ MAX_JOBS × (number of archs) × ~8 GB
+#
+# because NVCC_THREADS=2 compiles the architectures of a translation unit
+# concurrently *within* each job — so adding an arch doubles per-job memory as
+# well as total work. Measured: 1 arch at MAX_JOBS=8 fits in 64 GB; 2 archs at
+# MAX_JOBS=14 was OOMKilled at 96 GB; 2 archs at MAX_JOBS=5 peaks near 80 GB.
+#
+# Size accordingly and leave headroom for whatever else shares the node — these
+# builds run on the staging cluster. Upstream caps MAX_JOBS=1 for the same
+# reason on 16 GB GitHub runners. To go wider without more RAM, set
+# NVCC_THREADS=1: archs then compile sequentially inside each job, halving peak
+# memory at the cost of a longer per-job wall time.
 MAX_JOBS="${MAX_JOBS:-8}"
 NVCC_THREADS="${NVCC_THREADS:-2}"
 
