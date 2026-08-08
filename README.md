@@ -21,21 +21,43 @@ Python 3.10 through 3.13 for torch 2.9.1 and 2.10.0. The gap is an artefact of t
 release pipeline rather than a deliberate exclusion; see
 [Dao-AILab/flash-attention#2769](https://github.com/Dao-AILab/flash-attention/issues/2769).
 
-This repository fills the gaps we need, until upstream publishes them.
+This repository fills the gaps we need.
+
+**Plan for it being permanent.** It was opened as a stopgap until upstream fixed their
+pipeline, and the fix is reported in
+[Dao-AILab/flash-attention#2769](https://github.com/Dao-AILab/flash-attention/issues/2769)
+— but that repo carries roughly a thousand open issues, and the FA2 line is in
+maintenance while development has moved to FA4. Treat a response as a bonus, not a
+plan. In practice that means every torch bump on a consuming service needs a wheel
+built here first, and the cost of that is the honest price of staying current on torch.
+
+If it ever does get fixed, going back is a one-line change: point the consumer at
+upstream's URL and delete our release. Their default arch set (`80;90;100;120`) is a
+superset of ours, so nothing needs revalidating.
 
 ## What's published
 
 Each release holds one wheel plus a `SHA256SUMS` file. The release tag names the
 combination.
 
-| Release tag | Python | torch | CUDA | GPU arch |
-|---|---|---|---|---|
-| `flash-attn-2.8.3.post1-cu12torch2.9-cp311` | 3.11 | 2.9.1 | 12.x | `sm_120` only |
+| Release tag | Python | torch | CUDA | GPU arch | Status |
+|---|---|---|---|---|---|
+| `flash-attn-2.8.3.post1-cu12torch2.10-cp311` | 3.11 | 2.10.0 | 12.x | `sm_80` + `sm_120` | **current** |
+| `flash-attn-2.8.3.post1-cu12torch2.9-cp311` | 3.11 | 2.9.1 | 12.x | `sm_120` only | superseded |
 
-**Wheels are architecture-specific.** They are built for the exact GPU that consumes
-them, because compiling every architecture is what makes the upstream build take five
-hours. A wheel built for `sm_120` will not load on an L4 (`sm_89`). Check the table
-before reusing one.
+The current wheel is what `veolia-sophos-doc-miner` and `veolia-sophos-inference` both
+install. `sm_120` covers staging's RTX 5070; `sm_80` covers production's L4, because
+CUDA cubins are forward-compatible across minor revisions of a major version, so
+`sm_80` code runs on `sm_86` and `sm_89`. Both paths are exercised in production.
+
+**Wheels are architecture-specific**, and an uncovered GPU fails at *kernel launch*,
+not at import — so the traceback points nowhere near the wheel. Check the table before
+reusing one. `sm_90` (H100) and `sm_100` (B200) are omitted deliberately: no such
+hardware here, and each architecture costs build time and roughly 55 MB.
+
+Every architecture you add multiplies the compile, which is the whole reason these
+wheels are cheap to produce: one arch is ~12 minutes against upstream's ~5 hours for
+four.
 
 ## Using a wheel
 
