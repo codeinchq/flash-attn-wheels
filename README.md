@@ -37,27 +37,68 @@ superset of ours, so nothing needs revalidating.
 
 ## What's published
 
-Each release holds one wheel plus a `SHA256SUMS` file. The release tag names the
-combination.
+Every release holds one wheel plus a `SHA256SUMS`. All are FlashAttention
+**2.8.3.post1**, C++11 ABI **TRUE**, glibc floor **2.32** (loads on Debian 12 and
+anything newer).
 
-| Release tag | Python | torch | CUDA | GPU arch | Status |
-|---|---|---|---|---|---|
-| `flash-attn-2.8.3.post1-cu12torch2.10-cp311` | 3.11 | 2.10.0 | 12.x | `sm_80` + `sm_120` | **current** |
-| `flash-attn-2.8.3.post1-cu12torch2.9-cp311` | 3.11 | 2.9.1 | 12.x | `sm_120` only | superseded |
+| torch | Python | CUDA | GPU architectures | release tag |
+|---|---|---|---|---|
+| 2.9 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.9-cp310-allarch` |
+| 2.9 | 3.11 | 12.x | `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.9-cp311` |
+| 2.9 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.9-cp311-allarch` |
+| 2.9 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.9-cp313-allarch` |
+| 2.10 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp310-allarch` |
+| 2.10 | 3.11 | 12.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp311` |
+| 2.10 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp311-allarch` |
+| 2.10 | 3.12 | 12.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp312` |
+| 2.10 | 3.12 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp312-allarch` |
+| 2.10 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp313-allarch` |
+| 2.11 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp310-allarch` |
+| 2.11 | 3.11 | 12.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp311` |
+| 2.11 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp311-allarch` |
+| 2.11 | 3.12 | 12.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp312` |
+| 2.11 | 3.12 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp312-allarch` |
+| 2.11 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp313-allarch` |
+| 2.12 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.12-cp310-allarch` |
+| 2.12 | 3.11 | 12.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.12-cp311` |
+| 2.12 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.12-cp311-allarch` |
+| 2.12 | 3.12 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.12-cp312-allarch` |
+| 2.12 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.12-cp313-allarch` |
+| 2.13 | 3.10 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu13torch2.13-cp310-allarch` |
+| 2.13 | 3.11 | 13.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu13torch2.13-cp311` |
+| 2.13 | 3.11 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu13torch2.13-cp311-allarch` |
+| 2.13 | 3.12 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu13torch2.13-cp312-allarch` |
+| 2.13 | 3.13 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu13torch2.13-cp313-allarch` |
 
-The current wheel is what `veolia-sophos-doc-miner` and `veolia-sophos-inference` both
-install. `sm_120` covers staging's RTX 5070; `sm_80` covers production's L4, because
-CUDA cubins are forward-compatible across minor revisions of a major version, so
-`sm_80` code runs on `sm_86` and `sm_89`. Both paths are exercised in production.
+**Pick by architecture, not just by version.** An uncovered GPU imports fine and
+then fails at *kernel launch*, so the traceback points nowhere near the wheel.
 
-**Wheels are architecture-specific**, and an uncovered GPU fails at *kernel launch*,
-not at import — so the traceback points nowhere near the wheel. Check the table before
-reusing one. `sm_90` (H100) and `sm_100` (B200) are omitted deliberately: no such
-hardware here, and each architecture costs build time and roughly 55 MB.
+- `sm_80` — A100, and also **L4 / RTX 40xx (`sm_89`)**: CUDA cubins are forward
+  compatible across minor revisions of a major version.
+- `sm_90` — H100 · `sm_100` — B200 · `sm_120` — RTX 50xx (Blackwell)
 
-Every architecture you add multiplies the compile, which is the whole reason these
-wheels are cheap to produce: one arch is ~12 minutes against upstream's ~5 hours for
-four.
+> **`sm_90` and `sm_100` are compiled but never executed by us** — we own no H100
+> or B200. Cubin generation is deterministic and upstream's own wheels are equally
+> untested by whoever installs them, but we do not claim verification we did not
+> perform. `sm_80` and `sm_120` run in our production daily.
+
+The two entries without `-allarch` in the tag are earlier builds kept for
+provenance; prefer the `-allarch` wheel for the same torch and Python.
+
+### What upstream publishes, for comparison
+
+| torch | upstream | here |
+|---|---|---|
+| 2.4 – 2.8 | all Pythons | — (no gap to fill) |
+| 2.9.1 | cp312 only | cp310, cp311, cp312, cp313 |
+| 2.10.0 | cp312 only (cu13) | cp310, cp311, cp312, cp313 |
+| 2.11.0 | **nothing** | cp310, cp311, cp312, cp313 |
+| 2.12.1 | **nothing** | cp310, cp311, cp312, cp313 |
+| 2.13.0 | **nothing** | cp310, cp311, cp312, cp313 |
+
+flash-attn 2.8.3.post1 compiles cleanly against torch 2.11, 2.12.1 and 2.13 —
+three releases past where upstream's build matrix stops. Nothing was patched to
+achieve that; only build parameters differ.
 
 ## Using a wheel
 
