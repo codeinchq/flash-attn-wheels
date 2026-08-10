@@ -29,6 +29,16 @@ PYTHON_VERSION="${PYTHON_VERSION:-3.11}"
 TORCH_VERSION="${TORCH_VERSION:-2.9.1}"
 TORCH_INDEX="${TORCH_INDEX:-https://download.pytorch.org/whl/cu128}"
 
+# CUDA major, used only in the wheel's local-version tag. Upstream labels by
+# major (cu12 covers any 12.x), so this tracks TORCH_INDEX rather than the exact
+# toolkit: cu128/cu129 -> cu12, cu130 -> cu13. Derived rather than hardcoded,
+# because a cu13 build mislabelled cu12 is indistinguishable from a real cu12
+# wheel until it fails to load next to a CUDA 12 torch.
+case "$TORCH_INDEX" in
+  *cu13*) CUDA_TAG="${CUDA_TAG:-cu13}" ;;
+  *)      CUDA_TAG="${CUDA_TAG:-cu12}" ;;
+esac
+
 # ONLY the architectures you will actually run on. This is the single biggest
 # lever on build time: upstream compiles 73 translation units for four archs
 # and takes ~5 hours; one arch takes ~12 minutes. sm_120 = RTX 50xx (Blackwell),
@@ -97,11 +107,11 @@ python setup.py bdist_wheel --dist-dir=/build/dist
 
 # ─── Name and checksum ────────────────────────────────────────────────────────
 # Match upstream's convention, encoding the ABI in the local-version segment:
-#   flash_attn-<ver>+cu12torch<M.m>cxx11abi<TRUE|FALSE>-cp311-cp311-linux_x86_64.whl
+#   flash_attn-<ver>+<cuda_tag>torch<M.m>cxx11abi<TRUE or FALSE>-cp311-...whl
 cd /build/dist
 torch_mm="$(echo "$TORCH_VERSION" | cut -d. -f1,2)"
 orig="$(ls ./*.whl | head -1)"
-newname="$(basename "$orig" | sed "s/-/+cu12torch${torch_mm}cxx11abi${CXX11_ABI}-/2")"
+newname="$(basename "$orig" | sed "s/-/+${CUDA_TAG}torch${torch_mm}cxx11abi${CXX11_ABI}-/2")"
 mv "$orig" "$newname"
 
 sha256sum "$newname" | tee /build/dist/SHA256SUMS

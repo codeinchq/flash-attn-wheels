@@ -43,58 +43,32 @@ anything newer).
 
 | torch | Python | CUDA | GPU architectures | release tag |
 |---|---|---|---|---|
-| 2.9 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.9-cp310-allarch` |
-| 2.9 | 3.11 | 12.x | `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.9-cp311` |
-| 2.9 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.9-cp311-allarch` |
-| 2.9 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.9-cp313-allarch` |
-| 2.10 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp310-allarch` |
-| 2.10 | 3.11 | 12.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp311` |
-| 2.10 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp311-allarch` |
-| 2.10 | 3.12 | 12.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp312` |
-| 2.10 | 3.12 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp312-allarch` |
-| 2.10 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.10-cp313-allarch` |
-| 2.11 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp310-allarch` |
-| 2.11 | 3.11 | 12.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp311` |
-| 2.11 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp311-allarch` |
-| 2.11 | 3.12 | 12.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp312` |
-| 2.11 | 3.12 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp312-allarch` |
-| 2.11 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.11-cp313-allarch` |
-| 2.12 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.12-cp310-allarch` |
-| 2.12 | 3.11 | 12.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.12-cp311` |
-| 2.12 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.12-cp311-allarch` |
-| 2.12 | 3.12 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.12-cp312-allarch` |
-| 2.12 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu12torch2.12-cp313-allarch` |
-| 2.13 | 3.10 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu13torch2.13-cp310-allarch` |
-| 2.13 | 3.11 | 13.x | `sm_80` `sm_120` | `flash-attn-2.8.3.post1-cu13torch2.13-cp311` |
-| 2.13 | 3.11 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu13torch2.13-cp311-allarch` |
-| 2.13 | 3.12 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu13torch2.13-cp312-allarch` |
-| 2.13 | 3.13 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | `flash-attn-2.8.3.post1-cu13torch2.13-cp313-allarch` |
-
-**Pick by architecture, not just by version.** An uncovered GPU imports fine and
-then fails at *kernel launch*, so the traceback points nowhere near the wheel.
-
-- `sm_80` — A100, and also **L4 / RTX 40xx (`sm_89`)**: CUDA cubins are forward
-  compatible across minor revisions of a major version.
-- `sm_90` — H100 · `sm_100` — B200 · `sm_120` — RTX 50xx (Blackwell)
-
-> **`sm_90` and `sm_100` are compiled but never executed by us** — we own no H100
-> or B200. Cubin generation is deterministic and upstream's own wheels are equally
-> untested by whoever installs them, but we do not claim verification we did not
-> perform. `sm_80` and `sm_120` run in our production daily.
-
-The two entries without `-allarch` in the tag are earlier builds kept for
-provenance; prefer the `-allarch` wheel for the same torch and Python.
-
-### What upstream publishes, for comparison
-
-| torch | upstream | here |
-|---|---|---|
-| 2.4 – 2.8 | all Pythons | — (no gap to fill) |
-| 2.9.1 | cp312 only | cp310, cp311, cp312, cp313 |
-| 2.10.0 | cp312 only (cu13) | cp310, cp311, cp312, cp313 |
-| 2.11.0 | **nothing** | cp310, cp311, cp312, cp313 |
-| 2.12.1 | **nothing** | cp310, cp311, cp312, cp313 |
-| 2.13.0 | **nothing** | cp310, cp311, cp312, cp313 |
+| 2.9 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.9-cp310-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.9-cp310-allarch) |
+| 2.9 | 3.11 | 12.x | `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.9-cp311`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.9-cp311) |
+| 2.9 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.9-cp311-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.9-cp311-allarch) |
+| 2.9 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.9-cp313-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.9-cp313-allarch) |
+| 2.10 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.10-cp310-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.10-cp310-allarch) |
+| 2.10 | 3.11 | 12.x | `sm_80` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.10-cp311`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.10-cp311) |
+| 2.10 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.10-cp311-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.10-cp311-allarch) |
+| 2.10 | 3.12 | 12.x | `sm_80` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.10-cp312`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.10-cp312) |
+| 2.10 | 3.12 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.10-cp312-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.10-cp312-allarch) |
+| 2.10 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.10-cp313-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.10-cp313-allarch) |
+| 2.11 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.11-cp310-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.11-cp310-allarch) |
+| 2.11 | 3.11 | 12.x | `sm_80` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.11-cp311`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.11-cp311) |
+| 2.11 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.11-cp311-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.11-cp311-allarch) |
+| 2.11 | 3.12 | 12.x | `sm_80` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.11-cp312`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.11-cp312) |
+| 2.11 | 3.12 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.11-cp312-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.11-cp312-allarch) |
+| 2.11 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.11-cp313-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.11-cp313-allarch) |
+| 2.12 | 3.10 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.12-cp310-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.12-cp310-allarch) |
+| 2.12 | 3.11 | 12.x | `sm_80` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.12-cp311`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.12-cp311) |
+| 2.12 | 3.11 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.12-cp311-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.12-cp311-allarch) |
+| 2.12 | 3.12 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.12-cp312-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.12-cp312-allarch) |
+| 2.12 | 3.13 | 12.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu12torch2.12-cp313-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu12torch2.12-cp313-allarch) |
+| 2.13 | 3.10 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu13torch2.13-cp310-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu13torch2.13-cp310-allarch) |
+| 2.13 | 3.11 | 13.x | `sm_80` `sm_120` | [`flash-attn-2.8.3.post1-cu13torch2.13-cp311`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu13torch2.13-cp311) |
+| 2.13 | 3.11 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu13torch2.13-cp311-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu13torch2.13-cp311-allarch) |
+| 2.13 | 3.12 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu13torch2.13-cp312-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu13torch2.13-cp312-allarch) |
+| 2.13 | 3.13 | 13.x | `sm_80` `sm_90` `sm_100` `sm_120` | [`flash-attn-2.8.3.post1-cu13torch2.13-cp313-allarch`](https://github.com/fogandfrog/flash-attn-wheels/releases/tag/flash-attn-2.8.3.post1-cu13torch2.13-cp313-allarch) |
 
 flash-attn 2.8.3.post1 compiles cleanly against torch 2.11, 2.12.1 and 2.13 —
 three releases past where upstream's build matrix stops. Nothing was patched to
